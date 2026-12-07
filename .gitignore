@@ -18,3 +18,8 @@ __pycache__/
 
 # Python cache
 .pytest_cache/
+# Dataset files
+data/*.csv
+
+# Trained model files
+models/*.joblib
