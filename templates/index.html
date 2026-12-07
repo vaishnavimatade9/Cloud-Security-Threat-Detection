@@ -4,65 +4,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Cloud Security Threat Detection</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: #eef2f7;
             margin: 0;
-            padding: 30px;
+            padding: 30px 16px;
+            color: #263445;
         }
 
         .container {
-            max-width: 750px;
+            max-width: 1000px;
             margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
         }
 
-        h1 {
+        .header {
+            background: linear-gradient(135deg, #102d50, #24619b);
+            color: white;
+            padding: 35px 25px;
+            border-radius: 14px;
             text-align: center;
-            color: #17365d;
-        }
-
-        .description {
-            text-align: center;
-            color: #666;
             margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 12px;
+            font-size: 29px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #dceaff;
+            line-height: 1.5;
+        }
+
+        .section {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+            margin-bottom: 24px;
+        }
+
+        .section h2 {
+            color: #17365d;
+            margin-top: 0;
+            margin-bottom: 22px;
         }
 
         .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 18px;
+            gap: 20px;
         }
 
         label {
             display: block;
             font-weight: bold;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
+            color: #34445a;
         }
 
         input, select {
             width: 100%;
-            padding: 11px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 7px;
+            background: #fff;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #24619b;
+            box-shadow: 0 0 0 2px rgba(36,97,155,0.12);
+        }
+
+        .hint {
+            color: #788596;
+            font-size: 12px;
+            margin-top: 6px;
         }
 
         button {
             width: 100%;
-            padding: 13px;
-            margin-top: 25px;
+            padding: 15px;
+            margin-top: 28px;
             background: #17365d;
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 16px;
+            font-weight: bold;
             cursor: pointer;
         }
 
@@ -70,31 +110,113 @@
             background: #24558d;
         }
 
-        .result {
-            margin-top: 25px;
-            padding: 18px;
-            border-radius: 8px;
-            background: #edf5ff;
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .result-card {
+            padding: 22px;
+            border: 1px solid #e0e6ed;
+            border-radius: 10px;
+            background: #f9fbfd;
+        }
+
+        .result-card h3 {
+            color: #17365d;
+            margin-top: 0;
+        }
+
+        .status {
+            font-size: 21px;
+            font-weight: bold;
+            margin: 12px 0 0;
         }
 
         .safe {
-            color: green;
-            font-weight: bold;
+            color: #16803c;
         }
 
         .threat {
-            color: red;
+            color: #d52d35;
+        }
+
+        .risk-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .risk-card {
+            padding: 18px;
+            background: #f2f6fb;
+            border-radius: 9px;
+            border-left: 4px solid #24619b;
+        }
+
+        .risk-card h3 {
+            margin-top: 0;
+            color: #17365d;
+            font-size: 16px;
+        }
+
+        .risk-card p {
+            margin-bottom: 0;
             font-weight: bold;
         }
 
-        .error {
-            color: red;
-            margin-top: 20px;
-            text-align: center;
+        .summary {
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 9px;
+            background: #edf5ff;
+            border: 1px solid #d4e4f7;
         }
 
-        @media (max-width: 600px) {
-            .form-grid {
+        .summary h3 {
+            margin-top: 0;
+            color: #17365d;
+        }
+
+        .summary p {
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .error {
+            background: #fff0f0;
+            border: 1px solid #f3caca;
+            color: #c62828;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #7b8794;
+            font-size: 13px;
+            padding: 10px;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 16px 10px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .form-grid,
+            .results-grid,
+            .risk-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -105,136 +227,215 @@
 
 <div class="container">
 
-    <h1>Cloud Security Threat Detection</h1>
+    <div class="header">
+        <h1>Cloud Security Threat Detection</h1>
+        <p>
+            Machine Learning-Based Security Activity Classification
+        </p>
+        <p>
+            Detect suspicious network and login activities using ML models.
+        </p>
+    </div>
 
-    <p class="description">
-        Machine Learning-Based Security Activity Classification
-    </p>
+    {% if error %}
+    <div class="error">
+        <strong>Error:</strong> {{ error }}
+    </div>
+    {% endif %}
 
-    <form action="/predict" method="POST">
+    <div class="section">
 
-        <div class="form-grid">
+        <h2>Security Activity Details</h2>
 
-            <div>
-                <label>Network Packet Size</label>
-                <input type="number" name="network_packet_size"
-                       min="0" step="any" required>
+        <form action="/predict" method="POST">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Network Packet Size</label>
+                    <input type="number"
+                           name="network_packet_size"
+                           min="0" step="any" required>
+                </div>
+
+                <div>
+                    <label>Protocol Type</label>
+                    <select name="protocol_type" required>
+                        <option value="TCP">TCP</option>
+                        <option value="UDP">UDP</option>
+                        <option value="ICMP">ICMP</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Login Attempts</label>
+                    <input type="number"
+                           name="login_attempts"
+                           min="0" step="1" required>
+                </div>
+
+                <div>
+                    <label>Session Duration</label>
+                    <input type="number"
+                           name="session_duration"
+                           min="0" step="any" required>
+                </div>
+
+                <div>
+                    <label>Encryption Used</label>
+                    <select name="encryption_used" required>
+                        <option value="">Missing / Unknown</option>
+                        <option value="AES">AES</option>
+                        <option value="DES">DES</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>IP Reputation Score (0 to 1)</label>
+                    <input type="number"
+                           name="ip_reputation_score"
+                           min="0" max="1" step="any" required>
+                    <p class="hint">Enter a score between 0 and 1.</p>
+                </div>
+
+                <div>
+                    <label>Failed Logins</label>
+                    <input type="number"
+                           name="failed_logins"
+                           min="0" step="1" required>
+                </div>
+
+                <div>
+                    <label>Browser Type</label>
+                    <select name="browser_type" required>
+                        <option value="Chrome">Chrome</option>
+                        <option value="Firefox">Firefox</option>
+                        <option value="Edge">Edge</option>
+                        <option value="Safari">Safari</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Unusual Time Access</label>
+                    <select name="unusual_time_access" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Login Time</label>
+                    <input type="time"
+                           name="login_time"
+                           required>
+                    <p class="hint">Select login time.</p>
+                </div>
+
+                <div>
+                    <label>Login Location</label>
+                    <select name="login_location" required>
+                        <option value="">Select Location</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+                </div>
+
             </div>
 
-            <div>
-                <label>Protocol Type</label>
-                <select name="protocol_type" required>
-                    <option value="TCP">TCP</option>
-                    <option value="UDP">UDP</option>
-                    <option value="ICMP">ICMP</option>
-                </select>
-            </div>
+            <button type="submit">
+                Detect Security Threat
+            </button>
 
-            <div>
-                <label>Login Attempts</label>
-                <input type="number" name="login_attempts"
-                       min="0" step="1" required>
-            </div>
+        </form>
 
-            <div>
-                <label>Session Duration</label>
-                <input type="number" name="session_duration"
-                       min="0" step="any" required>
-            </div>
+    </div>
 
-            <div>
-                <label>Encryption Used</label>
-                <select name="encryption_used" required>
-                    <option value="">Missing / Unknown</option>
-                    <option value="AES">AES</option>
-                    <option value="DES">DES</option>
-                </select>
-            </div>
+    {% if rf_result is defined and lr_result is defined %}
 
-            <div>
-                <label>IP Reputation Score (0 to 1)</label>
-                <input type="number" name="ip_reputation_score"
-                       min="0" max="1" step="any" required>
-            </div>
-
-            <div>
-                <label>Failed Logins</label>
-                <input type="number" name="failed_logins"
-                       min="0" step="1" required>
-            </div>
-
-            <div>
-                <label>Browser Type</label>
-                <select name="browser_type" required>
-                    <option value="Chrome">Chrome</option>
-                    <option value="Firefox">Firefox</option>
-                    <option value="Edge">Edge</option>
-                    <option value="Safari">Safari</option>
-                    <option value="Unknown">Unknown</option>
-                </select>
-            </div>
-
-            <div>
-                <label>Unusual Time Access</label>
-                <select name="unusual_time_access" required>
-                    <option value="0">No</option>
-                    <option value="1">Yes</option>
-                </select>
-            </div>
-            <div class="form-group">
-    <label for="login_time">Login Time:</label>
-    <input
-        type="time"
-        id="login_time"
-        name="login_time"
-        required
-    >
-</div>
-<div class="form-group">
-    <label for="login_location">Login Location:</label>
-    <select id="login_location" name="login_location" required>
-        <option value="">Select Login Location</option>
-        <option value="Mumbai">Mumbai</option>
-        <option value="Pune">Pune</option>
-        <option value="Delhi">Delhi</option>
-        <option value="Bangalore">Bangalore</option>
-        <option value="Unknown">Unknown</option>
-    </select>
-</div>
-
-        </div>
-
-        <button type="submit">Detect Security Threat</button>
-
-    </form>
-
-    {% if rf_result is defined or lr_result is defined %}
-
-    <div class="result">
+    <div class="section">
 
         <h2>Threat Detection Results</h2>
 
-        <p>
-            Random Forest:
-            <span class="{{ 'threat' if rf_result == 'Threat' else 'safe' }}">
-                {{ rf_result }}
-            </span>
-        </p>
+        <div class="results-grid">
 
-        <p>
-            Logistic Regression:
-            <span class="{{ 'threat' if lr_result == 'Threat' else 'safe' }}">
-                {{ lr_result }}
-            </span>
-        </p>
+            <div class="result-card">
+                <h3>Random Forest</h3>
+
+                <p class="status {{ 'threat' if rf_result == 'Threat' else 'safe' }}">
+                    {{ rf_result }}
+                </p>
+            </div>
+
+            <div class="result-card">
+                <h3>Logistic Regression</h3>
+
+                <p class="status {{ 'threat' if lr_result == 'Threat' else 'safe' }}">
+                    {{ lr_result }}
+                </p>
+            </div>
+
+        </div>
+
+        <h2 style="margin-top:30px;">
+            Login Risk Indicators
+        </h2>
+
+        <div class="risk-grid">
+
+            <div class="risk-card">
+                <h3>Login Time Assessment</h3>
+                <p>{{ login_time_risk }}</p>
+            </div>
+
+            <div class="risk-card">
+                <h3>Login Location Assessment</h3>
+                <p>{{ login_location_risk }}</p>
+            </div>
+
+        </div>
+
+        <div class="summary">
+
+            <h3>Security Summary</h3>
+
+            {% if rf_result == 'Threat' or lr_result == 'Threat' %}
+
+                <p>
+                    <strong>Potential threat detected.</strong>
+                    At least one machine learning model classified
+                    this activity as a threat. Further investigation
+                    is recommended.
+                </p>
+
+            {% else %}
+
+                <p>
+                    <strong>No threat predicted by either model.</strong>
+                    Both machine learning models classified this
+                    activity as safe. Continue monitoring activity.
+                </p>
+
+            {% endif %}
+
+            <p style="margin-top:12px;">
+                Login time and location indicators are separate
+                rule-based assessments and are not ML predictions.
+            </p>
+
+        </div>
 
     </div>
 
     {% endif %}
 
-    {% if error %}
-    <p class="error">{{ error }}</p>
-    {% endif %}
+    <div class="footer">
+        Cloud Security Threat Detection System |
+        Academic Project Prototype
+    </div>
 
 </div>
 
