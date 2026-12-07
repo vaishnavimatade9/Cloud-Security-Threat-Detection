@@ -220,6 +220,65 @@
                 grid-template-columns: 1fr;
             }
         }
+
+/* Analytics Section */
+.analytics-section {
+    padding: 35px 25px;
+    margin-top: 30px;
+    background: #f4f7fb;
+    border-radius: 12px;
+}
+
+.analytics-section h2 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.analytics-description {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.chart-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.chart-card h3 {
+    text-align: center;
+    color: #1e293b;
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.chart-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+/* Mobile Responsive Layout */
+@media (max-width: 768px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-section {
+        padding: 25px 15px;
+    }
+}
+
     </style>
 </head>
 
@@ -438,6 +497,43 @@
     </div>
 
 </div>
+
+<!-- Analytics and Model Performance Section -->
+<section class="analytics-section">
+    <h2>Analytics & Model Performance</h2>
+    <p class="analytics-description">
+        Visual representation of dataset distribution and
+        machine learning model evaluation.
+    </p>
+
+    <div class="analytics-grid">
+
+        <div class="chart-card">
+            <h3>Model Accuracy Comparison</h3>
+            <img src="{{ url_for('static', filename='plots/accuracy_comparison.png') }}"
+                 alt="Model accuracy comparison">
+        </div>
+
+        <div class="chart-card">
+            <h3>Performance Metrics</h3>
+            <img src="{{ url_for('static', filename='plots/performance_metrics.png') }}"
+                 alt="Model performance metrics">
+        </div>
+
+        <div class="chart-card">
+            <h3>Confusion Matrices</h3>
+            <img src="{{ url_for('static', filename='plots/confusion_matrices.png') }}"
+                 alt="Random Forest and Logistic Regression confusion matrices">
+        </div>
+
+        <div class="chart-card">
+            <h3>Dataset Class Distribution</h3>
+            <img src="{{ url_for('static', filename='plots/class_distribution.png') }}"
+                 alt="Dataset class distribution">
+        </div>
+
+    </div>
+</section>
 
 </body>
 </html>

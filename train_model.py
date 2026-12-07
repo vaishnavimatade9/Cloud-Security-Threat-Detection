@@ -2,6 +2,7 @@
 import os
 import joblib
 import pandas as pd
+import matplotlib.pyplot as plt
 
 from sklearn.model_selection import train_test_split
 from sklearn.compose import ColumnTransformer
@@ -18,7 +19,8 @@ from sklearn.metrics import (
     recall_score,
     f1_score,
     confusion_matrix,
-    classification_report
+    classification_report,
+    ConfusionMatrixDisplay
 )
 
 
@@ -34,7 +36,10 @@ DATA_PATH = os.path.join(
 
 MODEL_DIR = os.path.join(BASE_DIR, "models")
 
+PLOT_DIR = os.path.join(BASE_DIR, "static", "plots")
+
 os.makedirs(MODEL_DIR, exist_ok=True)
+os.makedirs(PLOT_DIR, exist_ok=True)
 
 
 # ==========================================
@@ -44,9 +49,6 @@ os.makedirs(MODEL_DIR, exist_ok=True)
 print("\nLoading cybersecurity dataset...")
 
 df = pd.read_csv(DATA_PATH)
-import numpy as np
-
-# Generate synthetic login time based on attack labels
 
 print("Dataset shape:", df.shape)
 
@@ -57,7 +59,6 @@ print("Dataset shape:", df.shape)
 
 target_column = "attack_detected"
 
-# Remove session_id because it is only an identifier
 X = df.drop(columns=["session_id", target_column])
 
 y = df[target_column]
@@ -85,8 +86,7 @@ numerical_features = [
 categorical_features = [
     "protocol_type",
     "encryption_used",
-    "browser_type",
-    
+    "browser_type"
 ]
 
 
@@ -158,6 +158,7 @@ models = {
 # ==========================================
 
 results = {}
+confusion_matrices = {}
 
 for model_name, model in models.items():
 
@@ -198,15 +199,18 @@ for model_name, model in models.items():
         "F1 Score": f1
     }
 
-    print("\nModel:", model_name)
+    confusion_matrices[model_name] = confusion_matrix(
+        y_test, y_pred
+    )
 
+    print("\nModel:", model_name)
     print("Accuracy:", round(accuracy * 100, 2), "%")
     print("Precision:", round(precision * 100, 2), "%")
     print("Recall:", round(recall * 100, 2), "%")
     print("F1 Score:", round(f1 * 100, 2), "%")
 
     print("\nConfusion Matrix:")
-    print(confusion_matrix(y_test, y_pred))
+    print(confusion_matrices[model_name])
 
     print("\nClassification Report:")
     print(classification_report(
@@ -243,3 +247,137 @@ results_df = pd.DataFrame(results).T
 print(results_df.round(4))
 
 print("\nTraining completed successfully!")
+
+
+# ==========================================
+# 10. ACCURACY COMPARISON CHART
+# ==========================================
+
+plt.figure(figsize=(8, 5))
+
+plt.bar(
+    results_df.index,
+    results_df["Accuracy"] * 100
+)
+
+plt.title("Model Accuracy Comparison")
+plt.xlabel("Machine Learning Models")
+plt.ylabel("Accuracy (%)")
+plt.ylim(0, 100)
+
+plt.tight_layout()
+
+plt.savefig(
+    os.path.join(PLOT_DIR, "accuracy_comparison.png")
+)
+
+plt.close()
+
+
+# ==========================================
+# 11. PERFORMANCE METRICS CHART
+# ==========================================
+
+metrics = ["Precision", "Recall", "F1 Score"]
+
+results_df[metrics].plot(
+    kind="bar",
+    figsize=(9, 5)
+)
+
+plt.title("Model Performance Metrics")
+plt.xlabel("Machine Learning Models")
+plt.ylabel("Score")
+plt.ylim(0, 1.1)
+
+plt.xticks(rotation=0)
+plt.legend(loc="lower right")
+
+plt.tight_layout()
+
+plt.savefig(
+    os.path.join(PLOT_DIR, "performance_metrics.png")
+)
+
+plt.close()
+
+
+# ==========================================
+# 12. CONFUSION MATRIX VISUALIZATION
+# ==========================================
+
+fig, axes = plt.subplots(1, 2, figsize=(11, 5))
+
+for ax, model_name in zip(
+    axes, ["Random Forest", "Logistic Regression"]
+):
+
+    display = ConfusionMatrixDisplay(
+        confusion_matrix=confusion_matrices[model_name],
+        display_labels=["Safe", "Threat"]
+    )
+
+    display.plot(
+        ax=ax,
+        colorbar=False
+    )
+
+    ax.set_title(model_name)
+
+plt.suptitle("Confusion Matrix Comparison")
+
+plt.tight_layout()
+
+plt.savefig(
+    os.path.join(PLOT_DIR, "confusion_matrices.png")
+)
+
+plt.close()
+
+
+# ==========================================
+# 13. SAFE VS THREAT DISTRIBUTION
+# ==========================================
+
+class_counts = y.value_counts().sort_index()
+
+plt.figure(figsize=(7, 5))
+
+plt.bar(
+    ["Safe", "Threat"],
+    [
+        class_counts.get(0, 0),
+        class_counts.get(1, 0)
+    ]
+)
+
+plt.title("Safe vs Threat Distribution")
+plt.xlabel("Activity Classification")
+plt.ylabel("Number of Records")
+
+plt.tight_layout()
+
+plt.savefig(
+    os.path.join(PLOT_DIR, "class_distribution.png")
+)
+
+plt.close()
+
+
+# ==========================================
+# 14. FINAL OUTPUT
+# ==========================================
+
+print("\n===================================")
+print("ANALYTICS CHARTS GENERATED")
+print("===================================")
+
+print("Charts saved in:", PLOT_DIR)
+
+print("\nGenerated files:")
+print("1. accuracy_comparison.png")
+print("2. performance_metrics.png")
+print("3. confusion_matrices.png")
+print("4. class_distribution.png")
+
+print("\nAll training and visualization tasks completed!")
