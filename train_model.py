@@ -44,8 +44,17 @@ os.makedirs(MODEL_DIR, exist_ok=True)
 print("\nLoading cybersecurity dataset...")
 
 df = pd.read_csv(DATA_PATH)
+import numpy as np
 
-print("Dataset loaded successfully!")
+df["login_time"] = np.random.choice(
+    ["02:30", "09:00", "14:30", "18:00", "23:45"],
+    size=len(df)
+)
+
+df["login_location"] = np.random.choice(
+    ["Mumbai", "Pune", "Delhi", "Bangalore", "Unknown"],
+    size=len(df)
+)
 print("Dataset shape:", df.shape)
 
 
@@ -83,7 +92,9 @@ numerical_features = [
 categorical_features = [
     "protocol_type",
     "encryption_used",
-    "browser_type"
+    "browser_type",
+    "login_time",
+    "login_location"
 ]
 
 
