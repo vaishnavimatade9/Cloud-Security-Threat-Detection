@@ -1,0 +1,20 @@
+
+# Python virtual environment
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+
+# Model files (we will decide later whether to upload)
+# models/*.pkl
+
+# Editor files
+.vscode/
+
+# Mac system files
+.DS_Store
+
+# Python cache
+.pytest_cache/
